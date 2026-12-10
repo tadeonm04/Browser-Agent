@@ -1,6 +1,6 @@
 # 🤖 AI Browser Agent – Web Automation with AI
 
-A personal AI-powered browser agent that automates repetitive web tasks using **WebUI**, **Playwright**, and **Gemini (Google AI Studio)**. Built to simplify actions like job search, messaging, and scraping—by talking to an agent, not coding.
+A personal AI-powered browser agent that automates repetitive web tasks using **WebUI**, **Playwright**, **Firefox**, and **Gemini (Google AI Studio)**. Built to simplify actions like job search, messaging, and scraping—by talking to an agent, not coding.
 
 ---
 
@@ -9,7 +9,7 @@ This AI agent interacts with websites like a human:
 - Performs job searches on **LinkedIn**
 - Sends messages via **Gmail**
 - Extracts links from **Google**, **Instagram**, and **Substack**
-- Navigates your actual logged-in **Chrome session**
+- Runs browser tasks in an isolated, agent-managed **Firefox** session
 
 No Selenium scripts or manual XPath scraping—just smart prompting and WebUI.
 
@@ -32,7 +32,7 @@ As part of my journey into AI automation, I wanted to:
 | **Playwright** | The backend browser control engine |
 | **Prompt Engineering** | How to write clear, structured commands |
 | **Google Gemini** | Used as the reasoning model (via API key) |
-| **Session Control** | Agent uses my **real Chrome** session, so it’s already logged in |
+| **Session Control** | Agent uses a separate Firefox session; log in to sites within that session if needed |
 
 ---
 
@@ -60,28 +60,46 @@ Prompt: Log in to Gmail and send a message to X with a meme attached.
 
 ## ⚙️ How To Run It Yourself
 ### 🧹 Prerequisites
-- Windows OS
+- Ubuntu or another Linux distribution
 - Python (3.10+), Git, Pip
 - `uv` (or `pip install uv`)
-- Google Chrome (you’ll use your real profile)
+- Firefox installed by Patchright
+- `browser-use` 0.1.48 (the project’s custom agent code is adapted to this version)
 
 ### 📦 Setup
 ```bash
 git clone https://github.com/your-username/ai-browser-agent
 cd ai-browser-agent
-uv venv && uv pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Install the Firefox engine bundled with the project's browser backend:
+
+```bash
+python -m patchright install firefox
 ```
 
 ### 🔐 Environment Setup
 Create a `.env` file:
 ```
 GOOGLE_API_KEY=your-gemini-api-key
-CHROME_PROFILE_PATH=C:\\Users\\yourname\\AppData\\Local\\Google\\Chrome\\User Data
 ```
+
+The WebUI uses Google as its fixed provider. The API key is read from `.env` and is not requested in the interface; the model and temperature can be adjusted there.
+
+The agent launches Firefox using an isolated, agent-managed profile. It does not load your regular Firefox profile, so no profile path is needed. If Patchright reports missing system libraries, install them with:
+
+```bash
+python -m patchright install-deps firefox
+```
+
+On Linux Wayland sessions with XWayland available, the agent launches Firefox through XWayland to avoid GTK/GSettings compatibility issues.
 
 ### 🚀 Start WebUI
 ```bash
-python webui.py --ip 127.0.0.1 --port 7788
+python3 webui.py --ip 127.0.0.1 --port 7788
 ```
 
 Then visit: `http://127.0.0.1:7788`
@@ -89,7 +107,7 @@ Then visit: `http://127.0.0.1:7788`
 ---
 
 ## 📚 Dependencies (Main Ones)
-- `playwright`
+- `patchright` (installed with `browser-use`)
 - `uvicorn`
 - `openai` + `google` (Gemini)
 - `dotenv`, `requests`, `pyppeteer`, `typing`, `starlette`
@@ -135,7 +153,7 @@ ai-browser-agent/
 ---
 
 ## 📌 Note
-This is a **prototype**. It worked perfectly on my machine with a Chrome session already authenticated. Some advanced use cases (e.g. job apply flow) may require prompt tweaking.
+This is a **prototype**. The Firefox session is isolated from your regular browser profile, so sites requiring authentication must be signed in within the agent's Firefox window. Some advanced use cases (e.g. job apply flow) may require prompt tweaking.
 
 ---
 
@@ -150,3 +168,4 @@ To explore the base project or contribute upstream:
 ```bash
 git clone https://github.com/browser-use/web-ui.git
 ```
+# Browser-Agent
