@@ -50,7 +50,7 @@ As part of my journey into AI automation, I wanted to:
 
 ## 🧪 Example Prompts I Used
 ```text
-Prompt: Search for "OpenAI" and extract the first result’s URL.
+Prompt: Search for "Taylor Swift" and extract the first  5 result’s URL.
 Prompt: Scroll through a page and get all Instagram/Substack links.
 Prompt: Open LinkedIn, search for Software Engineer in Dublin, and read the top 3 listings.
 Prompt: Log in to Gmail and send a message to X with a meme attached.
@@ -109,7 +109,7 @@ Then visit: `http://127.0.0.1:7788`
 ## 📚 Dependencies (Main Ones)
 - `patchright` (installed with `browser-use`)
 - `uvicorn`
-- `openai` + `google` (Gemini)
+- `google` (Gemini)
 - `dotenv`, `requests`, `pyppeteer`, `typing`, `starlette`
 
 Full list in `requirements.txt`
@@ -124,16 +124,19 @@ This project was a game-changer in how I think about browser automation:
 
 ---
 
-## 🙌 Special Thanks
-Built as part of a course by **NextWork**. Modified, extended, and documented for my personal learning & portfolio.
-
----
-
-## 📌 Author
+## 📌 Credits to 
 **Edouardos Stavrakis**  
 AI Engineer | Tech Consultant | Founder @ NegotAI | Building AI-Powered SaaS
 
 Feel free to connect on [LinkedIn](https://www.linkedin.com/in/edouardosstavrakis/) or check my other projects.
+
+---
+
+## 📌 Changes done by 
+**Tadeo Nava**  
+Data & AI Consultant | Analytics Translator | Bridging the gap between AI & Business impact
+
+Feel free to connect on [LinkedIn](https://www.linkedin.com/in/tadeonava/).
 
 ---
 
@@ -168,4 +171,3 @@ To explore the base project or contribute upstream:
 ```bash
 git clone https://github.com/browser-use/web-ui.git
 ```
-# Browser-Agent
